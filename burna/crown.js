@@ -35,7 +35,11 @@
     piece(DIA, j.x, j.y, K * size, j.a, j.rot, PY, gap);
   };
   var paint = function (t) {
-    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 600, 390); g.translate(130, 0);
+    // Draw at the size on screen times the pixel density, so the browser never shrinks it and roughens the edges.
+    var w = Math.round(crown.clientWidth * (window.devicePixelRatio || 1)) || 1200;
+    if (crown.width !== w) { crown.width = w; crown.height = Math.round(w * .65); }
+    var z = w / 600;
+    g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, 600, 390); g.translate(130, 0);
     var js = [javelin(t, 0, 0), javelin(t, 1, -LEAN), javelin(t, 2, LEAN)], jolt = 0, tuck = 0;
     js.forEach(function (j) { if (j.hit > 0 && j.hit < .3) jolt += 7 * Math.exp(-14 * j.hit) * Math.sin(40 * j.hit); });
     g.translate(0, jolt);
@@ -45,7 +49,10 @@
     var k = 1 + .025 * tuck; g.save(); g.translate(CX, BASE); g.scale(k, k); g.translate(-CX, -BASE); thrown(js[0], 1, 22); g.restore();
     RIBBONS.forEach(function (p, i) { var u = spring(seg(t, RIBBON[i], RIBBON[i] + .55)); if (u > 0) piece(p, CX, CY - (1 - u) * 34, K, seg(t, RIBBON[i], RIBBON[i] + .16), 0, 180); });
   };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return paint(END);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    addEventListener('resize', function () { paint(END); });
+    return paint(END);
+  }
   var HOLD = 1.5, raf = null, t0 = null;
   var frame = function (now) {
     if (t0 === null) t0 = now;
