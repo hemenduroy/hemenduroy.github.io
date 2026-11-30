@@ -53,3 +53,11 @@ main{position:relative}
 .theme .moon{display:none}
 :root[data-theme="dark"] .theme .sun{display:none}
 :root[data-theme="dark"] .theme .moon{display:block}
+
+.co .web{display:inline-flex;align-items:center;gap:5px;text-underline-offset:3px;text-decoration-color:var(--line)}
+.co .web:hover{color:var(--accent)}
+.burna{display:inline-flex;align-items:center;gap:10px;margin-left:12px;vertical-align:middle}
+.burna a{display:block}
+.burna .icon{position:relative;width:40px;height:40px;overflow:hidden;border-radius:9px;background:#0a0a0b}
+.burna canvas{position:absolute;width:83px;height:54px;left:-21.5px;top:-14.5px;max-width:none}
+.burna .store img{display:block}
