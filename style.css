@@ -61,3 +61,7 @@ main{position:relative}
 .burna .icon{position:relative;width:40px;height:40px;overflow:hidden;border-radius:9px;background:#0a0a0b}
 .burna canvas{position:absolute;width:83px;height:54px;left:-21.5px;top:-14.5px;max-width:none}
 .burna .store img{display:block}
+
+.row .pts{grid-column:1/-1;margin:6px 0 0;padding-left:18px;color:var(--mute);list-style:disc}
+.row .pts li{padding-left:2px;margin-top:4px}
+.row .pts li::marker{color:var(--line)}
